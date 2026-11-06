@@ -86,7 +86,7 @@ Egen ikonuppsättning, ritad från grunden. Använd inte Lucide, Heroicons eller
 
 - **Bredd:** full bredd bredvid menyn, med 48 px luft (16 px på mobil). Ingen maxbredd, utom att formulärfält stannar på 720 px.
 - **Storlek:** innehållsytan på undersidorna visas i 115 % på dator och 106 % på mobil (`zoom` på `.main`). Sidomenyn och Start har sina mått som de är. I riktig kod: skala hellre upp tokens med 1,15 än att använda `zoom`.
-- **Rutnät:** kortrutnät (Integrationer och Kundprofiler) fyller hela bredden i lika breda kolumner med lika höga kort.
+- **Rutnät:** kortrutnät (Integrationer och Kundprofiler) fyller hela bredden i lika breda kolumner. Korten är lika stora på båda sidorna (`min-height: 292px`). Kundprofilkorten visar "Senaste sökning" och "Hittade" längst ner.
 - **Sidhuvud:** rubriken (Plex Serif) står först, med en kort förklarande rad under. Primärknappen sitter till höger.
 
 ## Rekommenderad ordning

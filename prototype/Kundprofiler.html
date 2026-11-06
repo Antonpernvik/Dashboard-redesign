@@ -569,7 +569,7 @@ textarea.field.serif{min-height:160px;font-size:14px;line-height:22px}
 /* @page */
 /* Kundprofiler: equal Exa cards across the full width */
 .profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
-.profile{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:180px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--fg);text-decoration:none;transition:background .15s}
+.profile{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:292px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--fg);text-decoration:none;transition:background .15s}
 .profile:hover{background:var(--subtle)}
 .profile .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:var(--fg-2)}
 .profile .hd h2{font-size:15px;line-height:20px;color:var(--fg)}
@@ -583,6 +583,9 @@ textarea.field.serif{min-height:160px;font-size:14px;line-height:22px}
 .profile.new span{font-size:13px;line-height:18px;color:var(--fg-2)}
 @media (max-width:1100px){.profiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.profiles{grid-template-columns:minmax(0,1fr)}.profile{min-height:0}}
+.profile .pf-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:auto 0 0;padding-top:12px;border-top:1px solid var(--border)}
+.pf-foot dt{font-size:12px;line-height:16px;color:var(--fg-3)}
+.pf-foot dd{margin:2px 0 0;font-family:var(--mono);font-size:12.5px;line-height:18px;color:var(--fg);font-variant-numeric:tabular-nums}
 /* @endpage */
 
 /* större innehåll (sidomenyn oförändrad) */
@@ -694,6 +697,7 @@ svg.i.mv-r,svg.i.mv-l,svg.i.mv-turn,svg.i.mv-spread path{transition:transform .1
 <div class="hd"><h2>{{p.name}}</h2><span class="st-dot done"><i></i>Aktiv</span></div>
 <div class="tx"><p>{{p.short}}</p></div>
 <div class="chips"><sc-for list="{{p.tags}}" as="tg" hint-placeholder-count="3"><span class="chip">{{tg.text}}</span></sc-for></div>
+<dl class="pf-foot"><div><dt>Senaste sökning</dt><dd>{{p.last}}</dd></div><div><dt>Hittade</dt><dd>{{p.found}}</dd></div></dl>
 </a>
 </sc-for>
 <a href="Kundprofil.html" class="profile new">
@@ -737,8 +741,8 @@ class Component extends DCLogic {
     const dark = this.state.dark;
 
     const profiles = [
-      { name: 'Juridiska avdelningar', desc: 'Juridiska avdelningar på stora svenska bolag, med ungefär 3–20 bolagsjurister. De hanterar stora volymer avtal, avtalsgranskning, frågor från verksamheten och compliance.', short: 'Jurister på stora bolag som vill använda AI säkert i avtalsarbetet.', tags: ['Bank och finans', 'Försäkring', 'Energi'], erik: '5 företag väntar på din granskning', meta: 'Sverige · från 200 anställda · 8 roller · uppdaterad 23 okt 13:31' },
-      { name: 'Svenska telekomoperatörer', desc: 'Svenska telekom-, mobil- och bredbandsoperatörer, från de stora rikstäckande till mindre utmanare. Bolagen har stora volymer kundärenden.', short: 'Telekom- och bredbandsoperatörer med stora volymer kundärenden.', tags: ['Telekom', 'Mobil', 'Bredband och fiber'], erik: 'Allt granskat · nästa sökning i morgon 07:00', meta: 'Stockholm, Göteborg, Malmö · 50–20 000 anställda · 15 roller · uppdaterad 22 okt 08:34' }
+      { name: 'Juridiska avdelningar', last: '6 nov. 08:07', found: '3 bolag', desc: 'Juridiska avdelningar på stora svenska bolag, med ungefär 3–20 bolagsjurister. De hanterar stora volymer avtal, avtalsgranskning, frågor från verksamheten och compliance.', short: 'Jurister på stora bolag som vill använda AI säkert i avtalsarbetet.', tags: ['Bank och finans', 'Försäkring', 'Energi'], erik: '5 företag väntar på din granskning', meta: 'Sverige · från 200 anställda · 8 roller · uppdaterad 23 okt 13:31' },
+      { name: 'Svenska telekomoperatörer', last: '5 nov. 23:00', found: '4 bolag', desc: 'Svenska telekom-, mobil- och bredbandsoperatörer, från de stora rikstäckande till mindre utmanare. Bolagen har stora volymer kundärenden.', short: 'Telekom- och bredbandsoperatörer med stora volymer kundärenden.', tags: ['Telekom', 'Mobil', 'Bredband och fiber'], erik: 'Allt granskat · nästa sökning i morgon 07:00', meta: 'Stockholm, Göteborg, Malmö · 50–20 000 anställda · 15 roller · uppdaterad 22 okt 08:34' }
     ].map((p) => ({ ...p, tags: p.tags.map((text) => ({ text })) }));
 
     return {
